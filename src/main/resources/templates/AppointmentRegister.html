@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+
+<div  th:replace="fragments/commonui::header" >
+</div>
+<body>
+
+
+<div  th:replace="fragments/commonui::menu" ></div>
+
+    <div class="container">
+
+        <div class="card">
+
+
+            <div class="card-header">
+
+                <h1 class="bg-primary text-center text-white">Appointment Form</h1>
+
+
+            </div>
+            <div class="card-body">
+
+
+                <form th:action="@{/appointment/save}" id="specForm" method="POST">
+
+
+
+
+
+                    <!--row2-->
+                    <div class="row">
+                        <div class="col-2">
+                            <label for="">Doctors</label>
+                        </div>
+                        <div class="col-4">
+                        
+                         <select id=doctor name=doctor.id  class="form-control">
+                         <option value="">Select </option>
+                         <option th:each="ob:${doctors}" th:value="${ob.key}" 
+                         th:text="${ob.value}"
+                         >
+                         </option>
+                         
+                         </select>
+                        
+                        
+                        
+                        </div>
+
+                        <div class="col-6">
+                            <span id="dateError">Please Code</span>
+                        </div>
+
+                    </div>
+                  
+
+
+
+
+
+
+                    <!--row2-->
+                    <div class="row">
+                        <div class="col-2">
+                            <label for="">Date</label>
+                        </div>
+                        <div class="col-4">
+                            <input type="text" id=" date" name="date" class="form-control datepicker" autocomplete="off"   readonly  />
+                        </div>
+
+                        <div class="col-6">
+                            <span id="dateError">Please Code</span>
+                        </div>
+
+                    </div>
+
+                    <!--row3-->
+                    <div class="row">
+                        <div class="col-2">
+                            <label for="">No Of Slot</label>
+                        </div>
+                        <div class="col-4">
+                            <input type="text" id=" noOfSlot" name="noOfSlot" class="form-control">
+                        </div>
+
+                        <div class="col-6">
+                            <span id="noOfSlotError">Please Name</span>
+                        </div>
+
+                    </div>
+
+
+
+
+
+
+
+
+                 
+
+
+
+
+
+                    <!--row4-->
+                    <div class="row">
+                        <div class="col-2">
+                            <label for="">Amount</label>
+                        </div>
+                        <div class="col-4">
+                            <input type="text" id="fee" name="fee" class="form-control">
+                        </div>
+
+                        <div class="col-6">
+                            <span id=" feeError">Please Name</span>
+                        </div>
+
+                    </div>
+                    
+                    
+                       <!--row5-->
+                    <div class="row">
+                        <div class="col-2">
+                            <label for="">Details</label>
+                        </div>
+                        <div class="col-4">
+                            <textarea id="details" name="details" class="form-control"></textarea>
+                        </div>
+
+                        <div class="col-6">
+                            <span id="detailsError">Please text</span>
+                        </div>
+
+                    </div>
+                    
+                    
+                    
+                    
+
+
+
+
+                    <button type="submit" class="btn btn-primary">create</button>
+                </form>
+            </div>
+
+            <div th:if="${message!=null}" class="card-footer bg-white text-info	">
+
+                <span th:text="${message}"></span>
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+      <script>
+      $('.datepicker') .datepicker({
+    	startDate:new Date()
+    	  
+      })
+      
+      
+      </script>
+
+
+
+
+
+</body>
+
+</html>

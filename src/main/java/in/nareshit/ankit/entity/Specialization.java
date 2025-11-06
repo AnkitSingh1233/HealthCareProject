@@ -1,0 +1,38 @@
+package in.nareshit.ankit.entity;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Entity
+@Table(name="specialization_tab")
+@NoArgsConstructor
+@AllArgsConstructor
+public class Specialization {
+
+	  @Id
+	  @GeneratedValue(strategy = GenerationType.IDENTITY)
+	  @Column(name="spec_id_col")
+	  private Long id;
+	  @Column(name="spec_code_col" ,length = 10,unique = true,nullable = false)
+	  private String specCode;
+	 
+	  @Column(name="spec_name_col",length = 60,unique = true,nullable = false)
+	  private String specName;
+
+	  @Column(name="spec_note_col",length = 255,unique = true,nullable = false)
+	  private String specNote;
+	  
+	
+	  
+	  
+	  
+	
+}

@@ -1,0 +1,213 @@
+
+<html xmlns:th="https://www.thymeleaf.org/">
+
+<div th:replace="fragments/commonui::header"></div>
+
+<body>
+
+
+<!--  <div  th:replace="fragments/commonui::menu" ></div>-->
+
+
+    <div class="container">
+
+        <div class="card">
+
+
+            <div class="card-header">
+
+                <h1 class="bg-primary text-center text-white">Update Password</h1>
+
+
+            </div>
+            <div class="card-body">
+
+
+                <form th:action="@{/user/pwdUpdate}" id="pwdForm" method="post">
+                    <!--row1-->
+                    <div class="row">
+                        <div class="col-2">
+                            <label for="">Enter Password</label>
+                        </div>
+                        <div class="col-4">
+                            <input type="text" id="pwd1" name="password" class="form-control">
+                        </div>
+
+                        <div class="col-6">
+
+                            <span id="pwd1Error"></span>
+                        </div>
+
+                    </div>
+
+                    <!--row2-->
+                    <div class="row">
+                        <div class="col-2">
+                            <label for="">Enter New Password</label>
+                        </div>
+                        <div class="col-4">
+                            <input type="text" id="pwd2" class="form-control">
+                        </div>
+
+                        <div class="col-6">
+                            <span id="pwd2Error"></span>
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="btn btn-success">Update</button>
+                </form>
+            </div>
+
+
+
+  <div class="card-footer bg-white text-success" th:if="${message!=null}">
+	    <span th:text="${message}"></span>
+          </div>
+
+
+
+
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+    <script>
+        $(document).ready(function () {
+
+
+            $("#pwd2Error").hide();
+            var pwd2Error = false;
+
+            $("#pwd1Error").hide();
+            var pwd1Error = false;
+
+
+
+
+
+
+
+            function validate_password1() {
+
+                var val = $("#pwd1").val();
+                var exp = /^[A-Za-z0-9\-\.\,\_]{4,10}$/;
+
+                if (val == '') {
+                    $("#pwd1Error").show();
+
+                    $("#pwd1Error").html(
+                        "<b>Name can not empty</b>");
+                    $("#pwd1Error").css("color", "red");
+                    pwd1Error = false;
+                }
+
+                else if (!exp.test(val)) {
+                    $("#pwd1Error").show();
+
+                    $("#pwd1Error").html(
+                        "<b>Nmae can can be 4to 10</b>");
+                    $("#pwd1Error").css("color", "red");
+                    pwd1Error = false;
+                }
+
+                else {
+
+                    $("#pwd1Error").hide();
+                    pwd1Error = true;
+
+                }
+
+                return pwd1Error;
+            }
+
+
+
+
+            function validate_password2() {
+
+                var p1 = $("#pwd1").val();
+                var p2 = $("#pwd2").val();
+
+
+                if (p1 != p2) {
+                    $("#pwd2Error").show();
+
+                    $("#pwd2Error").html("<b>password not Matching</b>");
+                    $("#pwd2Error").css("color", "red");
+                    pwd2Error = false;
+                }
+
+                else {
+
+                    $("#pwd2Error").hide();
+                    pwd2Error = true;
+
+                }
+
+                return pwd2Error;
+
+            }
+
+
+
+
+
+
+            $("#pwd2").keyup(function () {
+
+                validate_password2();
+            });
+
+
+            $("#pwd1").keyup(function () {
+
+                validate_password1();
+            });
+
+
+
+            $("#pwdForm").submit(
+				function() {
+
+                    validate_password1();
+                    validate_password2();
+
+
+					if (pwd1Error && pwd2Error) {
+						return true;
+					} else {
+						return false;
+					}
+
+				});
+
+
+
+
+        });
+
+
+    </script>
+
+
+
+
+
+</body>
+
+</html>

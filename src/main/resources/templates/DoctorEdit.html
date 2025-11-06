@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+
+<div th:replace="fragments/commonui::header"></div>
+<body>
+
+
+
+	<div th:replace="fragments/commonui::menu"></div>
+
+	<div class="container">
+
+		<div class="card">
+
+
+			<div class="card-header">
+
+				<h1 class="bg-primary text-center text-white">Doctor Form</h1>
+
+
+			</div>
+			<div class="card-body">
+
+
+				<form th:action="@{/doctor/update}" id="specForm"
+					th:object="${doctor}">
+
+					<!--row0-->
+					<div class="row">
+						<div class="col-2">
+							<label for="">ID</label>
+						</div>
+						<div class="col-4">
+							<input type="text" th:field="*{id}" class="form-control""readonly">
+						</div>
+
+						<div class="col-6"></div>
+						<span id="idError"></span>
+					</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+					<!--row1-->
+					<div class="row">
+						<div class="col-2">
+							<label for="">First Name</label>
+						</div>
+						<div class="col-4">
+							<input type="text" th:field="*{firstName}" class="form-control">
+						</div>
+
+						<div class="col-6">
+							<span id="firstNameError">Please Code</span>
+						</div>
+
+					</div>
+
+					<!--row2-->
+					<div class="row">
+						<div class="col-2">
+							<label for=""> Last Name</label>
+						</div>
+						<div class="col-4">
+							<input type="text" th:field="*{lastName}" class="form-control">
+						</div>
+
+						<div class="col-6">
+							<span id=" lastNameError">Please Name</span>
+						</div>
+
+					</div>
+
+
+
+
+					<!--row3-->
+					<div class="row">
+						<div class="col-2">
+							<label for=""> Email</label>
+						</div>
+						<div class="col-4">
+							<input type="text" th:field="*{email}" class="form-control">
+						</div>
+
+						<div class="col-6">
+							<span id="emailError">Please Name</span>
+						</div>
+
+					</div>
+
+					<!--dynamicdropdown-->
+					<div class="row">
+						<div class="col-2">
+							<label for=""> Specialiation</label>
+						</div>
+						<div class="col-4">
+
+
+
+							<select name="specialization.id" id=" specialization"
+								th:field="*{specialization}" class=form-control>
+								<option value="">---select--</option>
+								<option th:each="ob:${specialations}" th:value="${ob.key}"
+									th:text="${ob.value}"></option>
+
+							</select>
+
+						</div>
+
+						<div class="col-6">
+							<span id="specializationError">Please Name</span>
+						</div>
+
+					</div>
+
+
+
+
+
+
+
+					<!--row4-->
+					<div class="row">
+						<div class="col-2">
+							<label for="">Address</label>
+						</div>
+						<div class="col-4">
+							<textarea th:field="*{address}" class="form-control"></textarea>
+						</div>
+
+						<div class="col-6">
+							<span id="addressError">Please text</span>
+						</div>
+
+					</div>
+
+
+
+
+
+					<!--row5-->
+					<div class="row">
+						<div class="col-2">
+							<label for="">Mobile</label>
+						</div>
+						<div class="col-4">
+							<input type="text" th:field="*{mobile}" class="form-control">
+						</div>
+
+						<div class="col-6">
+							<span id=" mobileError">Please Name</span>
+						</div>
+
+					</div>
+
+					<!--row6-->
+					<div class="row">
+						<div class="col-2">
+							<label for="">Gender</label>
+						</div>
+						<div class="col-4">
+							<input type="radio" th:field="*{gender}" value="Male" /> Male <input
+								type="radio" th:field="*{gender}" value="Female" />Female
+						</div>
+
+						<div class="col-6">
+							<span id=" genderError">Please Name</span>
+						</div>
+
+					</div>
+
+
+
+
+
+					<!--row7-->
+					<div class="row">
+						<div class="col-2">
+							<label for="">Note</label>
+						</div>
+						<div class="col-4">
+							<textarea th:field="*{note}" class="form-control"></textarea>
+						</div>
+
+						<div class="col-6">
+							<span id="addressError">Please text</span>
+						</div>
+
+					</div>
+
+					<!--row8-->
+
+
+					<div class="row">
+						<div class="col-2">
+							<label for="">Image</label>
+						</div>
+						<div class="col-4">
+
+							<input type="file" id="fileOb" name="fileOb" class="form-control"
+								onchange="uploadFile()"> <input type="hidden"
+								th:field="*{photoLoc}" />
+						</div>
+
+						<div class="col-6">
+							<span id="photoLocError">Please text</span>
+						</div>
+
+					</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+					<button type="submit" class="btn btn-primary">create</button>
+				</form>
+			</div>
+
+			<div th:if="${message!=null}" class="card-footer bg-white text-info">
+
+				<span th:text="${message}"></span>
+
+
+			</div>
+
+
+
+		</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+	</div>
+
+
+
+
+
+	<script th:src="@{/myjs/uploadImgBb.js}"></script>
+
+</body>
+
+</html>
